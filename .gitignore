@@ -1,0 +1,37 @@
+# Python build and local editor artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# User media, extracted evidence, and generated reports
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.wav
+*.mp3
+analysis_manifest.json
+AI_REVIEW_BRIEF.md
+storyboard.md
+ai-video-prompts.md
+evidence/
+shot-analysis-output/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+{
+  "name": "video-shot-analyzer",
+  "version": "0.1.0+codex.20260820193105",
+  "description": "Reverse-engineer reference videos into evidence-backed shot lists and AI-video prompts.",
+  "author": {
+    "name": "Local developer"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Video Shot Analyzer",
+    "shortDescription": "Extract shots, evidence, and AI-video prompts.",
+    "longDescription": "Analyzes local reference videos into editable observation facts, creative inferences, and per-shot AI-video prompts.",
+    "developerName": "Local developer",
+    "category": "Productivity",
+    "capabilities": [
+      "local video parsing",
+      "shot detection",
+      "storyboard export",
+      "AI-video prompt generation"
+    ],
+    "defaultPrompt": "Analyze this reference video into an evidence-backed, two-layer shot list and per-shot AI-video prompts."
+  }
+}

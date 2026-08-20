@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-backed video shot analysis",
+  "type": "object",
+  "required": ["schema_version", "source", "shots"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "source": {"type": "object"},
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id", "start_s", "end_s", "duration_s", "evidence",
+          "observation_facts", "creative_inference", "ai_video_prompt"
+        ],
+        "properties": {
+          "shot_id": {"type": "integer", "minimum": 1},
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "minimum": 0},
+          "duration_s": {"type": "number", "exclusiveMinimum": 0},
+          "transition_in": {"type": "string"},
+          "evidence": {"type": "object"},
+          "observation_facts": {"type": "object"},
+          "creative_inference": {"type": "object"},
+          "ai_video_prompt": {"type": "object"}
+        }
+      }
+    }
+  }
+}
