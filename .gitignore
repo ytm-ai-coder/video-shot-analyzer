@@ -27,10 +27,15 @@ secrets*.json
 *.mp3
 analysis_manifest.json
 AI_REVIEW_BRIEF.md
+workflow.log.jsonl
+# Compatibility with earlier/local workflow log naming.
+workflow_log.json
+workflow_log.jsonl
 storyboard.md
 ai-video-prompts.md
 evidence/
 shot-analysis-output/
+*.tmp
 
 # OS files
 .DS_Store

@@ -9,12 +9,20 @@ Use this workflow to analyze a locally available video. The output must always d
 
 ## Workflow
 
-1. Run `scripts/analyze_video.py <video> --output <output-folder>` to create `analysis_manifest.json`, frame triplets, and per-shot audio clips.
+1. Run `scripts/analyze_video.py <video> --output <output-folder>` to create a checkpointed `analysis_manifest.json`, frame triplets, and per-shot audio clips.
 2. Review the first, middle, and end frame for every shot. Use the corresponding audio clip for dialogue and sound. Treat the detected boundaries as candidates and correct them when a fade, dissolve, or fast camera motion caused a false cut.
 3. Enrich every `observation_facts` field with only visible or audible information. State uncertainty in the field's `confidence`.
 4. Add `creative_inference` as reproduction advice, never as a claim about the original metadata. Use ranges for estimated focal length and aperture.
 5. Generate a Chinese AI-video prompt per shot. It should include: scene and subject, action, composition, camera placement/lens, camera trajectory, light/color, cinematic texture, temporal constraints, and requested aspect ratio/frame rate when known.
 6. Run `scripts/render_exports.py <analysis_manifest.json>` to create `storyboard.md` and `ai-video-prompts.md`.
+
+## Resume interrupted extraction
+
+Use the same video and output directory with `--resume` after a failure or interruption:
+
+`scripts/analyze_video.py <video> --output <output-folder> --resume`
+
+The extractor checks the source-file fingerprint, retains completed evidence and all reviewer-provided fields, then retries only incomplete or failed shots. Do not delete or hand-edit `workflow` status fields. Review `workflow.log.jsonl` for per-shot recovery events.
 
 ## Output rules
 

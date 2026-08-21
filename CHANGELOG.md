@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+### Added
+
+- Manifest 原子检查点、镜头级证据状态和 `workflow.log.jsonl` 事件日志。
+- `--resume`：保留已完成镜头与审阅字段，仅重试不完整或失败的证据提取。
+- 源视频指纹校验，防止恢复时混用不同视频。
+
 ## 0.1.0 — 2026-08-21
 
 ### Added

@@ -94,6 +94,16 @@ python scripts/analyze_video.py "<视频文件路径>" --output "<分析输出�
 python scripts/render_exports.py "<分析输出目录>\analysis_manifest.json"
 ```
 
+### 中断后恢复
+
+发生中断、FFmpeg 失败或需要稍后继续时，使用**相同的视频路径与输出目录**运行：
+
+```powershell
+python scripts/analyze_video.py "<视频文件路径>" --output "<分析输出目录>" --resume
+```
+
+`--resume` 会验证源视频的路径、大小和修改时间；只补做缺失或失败镜头的证据文件，不会覆盖已完成镜头、人工填写内容或后续 AI 回填结果。任务状态保存在 `analysis_manifest.json`，过程事件写入 `workflow.log.jsonl`。
+
 ## 命令参数
 
 ### `analyze_video.py`
@@ -105,6 +115,7 @@ python scripts/render_exports.py "<分析输出目录>\analysis_manifest.json"
 | `--scene-threshold` | `0.12` | 场景变化灵敏度；较小值会产生更多切镜候选。 |
 | `--min-shot-duration` | `0.8` | 小于该秒数的相邻候选会被合并。 |
 | `--no-audio-clips` | 关闭 | 跳过每镜头 WAV 音频切片。 |
+| `--resume` | 关闭 | 从已有 Manifest 恢复；保留已完成镜头与全部审阅字段。 |
 
 ### `render_exports.py`
 
@@ -119,6 +130,7 @@ python scripts/render_exports.py "<分析输出目录>\analysis_manifest.json"
 <分析输出目录>/
 ├─ analysis_manifest.json       # 可编辑的双层镜头数据
 ├─ AI_REVIEW_BRIEF.md           # AI / 人工审阅说明
+├─ workflow.log.jsonl            # 可追加的镜头级恢复事件日志
 ├─ storyboard.md                # 观察事实分镜表（导出后生成）
 ├─ ai-video-prompts.md          # 逐镜头提示词（导出后生成）
 └─ evidence/
